@@ -343,3 +343,17 @@ img[src="chrome://global/skin/icons/settings.svg"] {
 #urlbar:not([searchmode]) .urlbar-input-box {
   padding-inline-start: 8px !important;
 }
+
+/* Contextual address bar actions. Preserve Firefox's active indicators. */
+#urlbar :is(#reader-mode-button:not([readeractive]),
+            #picture-in-picture-button:not([pipactive]),
+            #taskbar-tabs-button, #split-view-button:not([data-active-index]),
+            #share-button, #pageActionButton) {
+  --action-icon: #a1a1aa;
+  &:hover { --action-icon: #e4e4e7; }
+  & > .urlbar-icon {
+    color: var(--action-icon) !important;
+    fill: var(--action-icon) !important;
+    fill-opacity: 1 !important;
+  }
+}
