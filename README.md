@@ -53,7 +53,7 @@ Edit the files in your downloaded copy, quit Firefox, and rerun the installer. T
 
 ### Optional sidebar layout · macOS
 
-Move navigation, the address bar and a scrollable four-column bookmark grid with labels above the vertical tabs. The address bar expands over the page when suggestions open.
+Move navigation, the address bar and a two-column bookmark list above the vertical tabs. Search suggestions open in a centered panel over a dimmed page.
 
 1. Quit Firefox. Add the following line at the **very top** of the downloaded `chrome/userChrome.css` file and rerun the installer with your original options.
 
@@ -64,7 +64,15 @@ Move navigation, the address bar and a scrollable four-column bookmark grid with
 2. Open Firefox with vertical tabs expanded on the left. Set the Bookmarks Toolbar to **Always Show** to see the grid.
 3. To switch layouts without restarting, open `about:config` and search for `simple-black-firefox.classic`. If missing, add it as a Boolean. Set it to `true` for the classic top toolbar or `false` for the sidebar.
 
-Collapsing the sidebar or shrinking the window below 760 × 480 CSS pixels temporarily restores the top toolbar. This experimental layout uses Firefox’s native controls. Extra toolbar buttons may move into the overflow menu.
+The following Boolean preferences in `about:config` work without restarting Firefox. Create a preference if missing.
+
+| Preference | Default | When enabled |
+| --- | --- | --- |
+| `simple-black-firefox.grid` | false | Show four columns of bookmarks with labels below the icons |
+| `simple-black-firefox.autohide` | false | Leave a 52 px icon strip and expand on hover or keyboard focus |
+| `simple-black-firefox.classic` | false | Return navigation and bookmarks to the top |
+
+Manually collapsing the sidebar or shrinking the window below 760 × 480 CSS pixels temporarily restores the top toolbar. This experimental layout uses Firefox’s native controls. Extra toolbar buttons may move into the overflow menu.
 
 ### Show the clock on new tabs
 
