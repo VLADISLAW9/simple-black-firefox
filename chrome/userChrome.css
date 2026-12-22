@@ -474,7 +474,7 @@ img[src="chrome://global/skin/icons/chevron.svg"] { -moz-context-properties: fil
 #urlbar:not([searchmode]) .urlbar-input-box:has(> #urlbar-input:placeholder-shown) {
   & > #urlbar-input::placeholder { opacity: 0 !important; }
   &::after {
-    content: "Search";
+    content: "Search...";
     position: absolute;
     inset-inline-start: 8px;
     top: 50%;
@@ -482,5 +482,5 @@ img[src="chrome://global/skin/icons/chevron.svg"] { -moz-context-properties: fil
     pointer-events: none;
     color: #a1a1aa;
   }
-  &:lang(ru)::after { content: "Поиск"; }
+  &:lang(ru)::after { content: "Поиск..."; }
 }
