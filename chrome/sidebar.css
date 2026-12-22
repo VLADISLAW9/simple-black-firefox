@@ -48,6 +48,7 @@
     #nav-bar toolbarbutton, #urlbar-container { -moz-window-dragging: no-drag; }
     #nav-bar-customization-target { min-width: 0 !important; overflow: visible !important; }
     #nav-bar toolbarspring, #nav-bar #vertical-spacer { display:none !important; }
+    #nav-bar-customization-target > #unified-extensions-button { order: 1; margin-inline-start: auto !important; }
     #urlbar-container {
       position: absolute !important;
       top: calc(var(--sbf-title) + 36px);
