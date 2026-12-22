@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новая вкладка</title>
+<link rel="icon" href="house.svg">
+<style>
+:root {color-scheme:dark;background:#000;color:#fafafa;font-family:-apple-system,system-ui,sans-serif}
+body {margin:0;display:grid;place-items:center;min-height:100dvh}
+main {text-align:center;transform:translateY(-5vh)}
+time {display:block;font-size:clamp(48px,min(15vw,20vh),132px);font-weight:200;line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;padding-right:.045em}
+#day {margin-top:.65em;font-size:clamp(15px,2.1vw,24px);font-weight:300;color:#a1a1aa}
+#day::first-letter {text-transform:uppercase}
+</style>
+<main><time></time><div id="day"></div></main>
+<script src="clock.js"></script>
+</html>
