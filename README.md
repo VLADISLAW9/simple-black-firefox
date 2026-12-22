@@ -53,7 +53,7 @@ Edit the files in your downloaded copy, quit Firefox, and rerun the installer. T
 
 ### Optional sidebar layout · macOS
 
-Move navigation, the address bar and a two-column bookmark list above the vertical tabs. Search suggestions open in a centered panel over a dimmed page.
+Keep navigation and search at the top. Bookmarks sit in two columns above the vertical tabs. Suggestions open directly below the address bar.
 
 1. Quit Firefox. Add the following line at the **very top** of the downloaded `chrome/userChrome.css` file and rerun the installer with your original options.
 
@@ -70,9 +70,9 @@ The following Boolean preferences in `about:config` work without restarting Fire
 | --- | --- | --- |
 | `simple-black-firefox.grid` | false | Show four columns of bookmarks with labels below the icons |
 | `simple-black-firefox.autohide` | false | Leave a 52 px icon strip and expand on hover or keyboard focus |
-| `simple-black-firefox.classic` | false | Return navigation and bookmarks to the top |
+| `simple-black-firefox.classic` | false | Return bookmarks to the top |
 
-Manually collapsing the sidebar or shrinking the window below 760 × 480 CSS pixels temporarily restores the top toolbar. This experimental layout uses Firefox’s native controls. Extra toolbar buttons may move into the overflow menu.
+Manually collapsing the sidebar or shrinking the window below 760 × 480 CSS pixels temporarily moves bookmarks to the top. This experimental layout uses Firefox’s native controls. Extra toolbar buttons may move into the overflow menu.
 
 ### Show the clock on new tabs
 

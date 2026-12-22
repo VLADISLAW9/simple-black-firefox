@@ -3,9 +3,7 @@
 @media (min-width: 760px) and (min-height: 480px) and (not -moz-pref("simple-black-firefox.classic")) {
   :root:not([inDOMFullscreen], [customizing], [chromehidden], [sidebar-positionend]):has(sidebar-main[expanded]:not([sidebar-positionend])):has(#vertical-tabs #tabbrowser-tabs) {
     --sbf-width: 264px;
-    --sbf-title: 28px;
     --sbf-bookmarks: 0px;
-    &[sizemode="fullscreen"] { --sbf-title: 5px; }
     &:has(#PersonalToolbar:not([collapsed]) #PlacesToolbarItems > .bookmark-item) {
       --sbf-bookmarks: 50px;
     }
@@ -15,72 +13,30 @@
     &:has(#PersonalToolbar:not([collapsed]) #PlacesToolbarItems > .bookmark-item:nth-child(9 of .bookmark-item)) {
       --sbf-bookmarks: 150px;
     }
-    #browser {
-      order: -1 !important;
-      isolation: isolate;
-      z-index: 0 !important;
-      background: black !important;
-    }
+    #browser { isolation: isolate; z-index: -1 !important; background: #000 !important; }
     #navigator-toolbox {
-      position: absolute !important;
-      top: 0;
-      left: 0;
-      width: var(--sbf-width) !important;
-      min-width: 0 !important;
+      position: relative !important;
       overflow: visible !important;
       margin-top: 0 !important;
     }
+    #PersonalToolbar:not([collapsed]) {
+      position: absolute !important;
+      top: 100%;
+      left: 0;
+      width: var(--sbf-width) !important;
+      box-sizing: border-box;
+      background: #000 !important;
+    }
+    #nav-bar { z-index: 1; }
     #sidebar-container, #sidebar-container > sidebar-main, #vertical-tabs {
       width: var(--sbf-width) !important;
       min-width: var(--sbf-width) !important;
       max-width: var(--sbf-width) !important;
     }
     #sidebar-container {
-      margin-top: calc(var(--sbf-title) + 102px + var(--sbf-bookmarks)) !important;
+      margin-top: calc(20px + var(--sbf-bookmarks)) !important;
     }
     #sidebar-launcher-splitter { display:none !important; }
-    #nav-bar {
-      padding: var(--sbf-title) 8px 52px !important;
-      overflow: visible !important;
-      -moz-window-dragging: drag;
-    }
-    #nav-bar .titlebar-buttonbox-container { position:absolute !important; top:4px; left:8px; }
-    #nav-bar toolbarbutton, #urlbar-container { -moz-window-dragging: no-drag; }
-    #nav-bar-customization-target { min-width: 0 !important; overflow: visible !important; }
-    #nav-bar toolbarspring, #nav-bar #vertical-spacer { display:none !important; }
-    #nav-bar-customization-target > #unified-extensions-button { order: 1; margin-inline-start: auto !important; }
-    #urlbar-container {
-      position: absolute !important;
-      min-height: 36px !important;
-      top: calc(var(--sbf-title) + 36px);
-      left: 10px;
-      margin: 0 !important;
-      width: calc(100% - 20px) !important;
-      min-width: 0 !important;
-    }
-    #urlbar[popover-open] {
-      position: fixed !important;
-      --sbf-search-width: min(680px, 84vw);
-      min-width: var(--sbf-search-width) !important;
-      width: var(--sbf-search-width) !important;
-      max-width: none !important;
-      left: calc((100vw - var(--sbf-search-width)) / 2) !important;
-      top: clamp(24px, 15vh, 156px) !important;
-      height: 42px !important;
-      z-index: 20 !important;
-    }
-    &:has(#urlbar[popover-open]) #browser::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: #0007;
-      z-index: 10;
-    }
-    #urlbar[popover-open] .urlbarView-body-inner {
-      max-height: 65vh !important;
-      overflow-y: auto !important;
-    }
     #sidebar-container {
       position: relative;
       background: #000;
@@ -89,8 +45,8 @@
     #sidebar-container::after {
       content: "";
       position: absolute;
-      inset: -24px 0 auto;
-      height: 24px;
+      inset: -20px 0 auto;
+      height: 20px;
       background: #000;
     }
     #sidebar-container::before {
@@ -103,22 +59,19 @@
     }
     @media -moz-pref("simple-black-firefox.autohide") {
       --sbf-strip: 52px;
-      #sidebar-container, #navigator-toolbox {
+      #sidebar-container, #PersonalToolbar {
         clip-path: inset(0);
         @media (prefers-reduced-motion: no-preference) {
           transition: clip-path 160ms ease !important;
         }
       }
-      &:has(#urlbar:is([focused],[popover-open])) #navigator-toolbox { clip-path: none; }
       #sidebar-container { margin-right: calc(var(--sbf-strip) - var(--sbf-width)) !important; }
       &:not(:has(:is(#navigator-toolbox, #sidebar-container):is(:hover, :focus-within),
                  #urlbar[popover-open], #navigator-toolbox [open="true"],
                  #sidebar-container [open="true"], #sidebar-box:not([hidden]))) {
-        #navigator-toolbox {
+        #PersonalToolbar {
           clip-path: inset(0 calc(100% - var(--sbf-strip)) 0 0);
-          #nav-bar .titlebar-buttonbox-container { visibility: hidden; }
-          #urlbar-container { opacity: 0; pointer-events: none; }
-          #PersonalToolbar #PlacesToolbarItems {
+          & #PlacesToolbarItems {
             grid-template-columns: 32px;
             grid-auto-rows: 42px;
             width: 32px !important;
@@ -126,21 +79,13 @@
             scrollbar-width: none;
           }
           #PlacesToolbarItems > .bookmark-item > .toolbarbutton-text { display:none !important; }
-          #PersonalToolbar #PlacesToolbarItems > .bookmark-item { justify-content:center; padding:0 !important; }
+          & #PlacesToolbarItems > .bookmark-item { justify-content:center; padding:0 !important; }
           overflow: hidden !important;
         }
         #sidebar-container {
           clip-path: inset(0 calc(100% - var(--sbf-strip)) 0 0);
         }
-        #sidebar-container::after {
-      content: "";
-      position: absolute;
-      inset: -24px 0 auto;
-      height: 24px;
-      background: #000;
-    }
-    #sidebar-container::before {
-      z-index: 1; display:none; }
+        #sidebar-container::before { display: none; }
         #vertical-tabs .tab-label-container, #vertical-tabs .tab-close-button,
         #vertical-tabs .toolbarbutton-text { visibility:hidden !important; }
         #vertical-tabs .tab-background { margin-inline-end: calc(var(--sbf-width) - var(--sbf-strip)) !important; }
@@ -151,7 +96,7 @@
       #nav-bar .toolbarbutton-icon, .tab-background, .tab-label {
         transition: color 160ms ease, background-color 160ms ease, fill 160ms ease !important;
       }
-      #urlbar[popover-open], #browser::after, .tabbrowser-tab[fadein], panel::part(content) {
+      .tabbrowser-tab[fadein], panel::part(content) {
         animation: sbf-reveal 150ms ease-out;
       }
     }
