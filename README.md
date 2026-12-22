@@ -15,7 +15,7 @@ Vertical tabs, fine Lucide icons, and a quiet clock for your home page.
 
 | | |
 | --- | --- |
-| **Pure black** | A `#000000` background with a subtle `#181818` highlight for the active tab. |
+| **Pure black** | A `#000000` background with a thin `#303030` border around the active tab. |
 | **Vertical tabs** | Rounded tabs keep site icons in full color. Close buttons appear on hover or keyboard focus. |
 | **Quiet controls** | Thin Lucide icons brighten on hover. A single border frames the address bar. |
 | **Local clock** | The clock uses 24-hour time and your local time zone. The date follows your browser’s language preferences. The page works offline. |

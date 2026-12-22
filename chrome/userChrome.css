@@ -16,7 +16,7 @@
   --sidebar-text-color: #fafafa !important;
   --sidebar-border-color: #181818 !important;
   --chrome-content-separator-color: #181818 !important;
-  --tab-selected-bgcolor: #181818 !important;
+  --tab-selected-bgcolor: #0a0a0a !important;
   --tab-selected-textcolor: #fafafa !important;
   --tab-selected-outline-color: transparent !important;
   --tab-border-radius: 14px !important;
@@ -34,12 +34,12 @@
 #urlbar[focused] :is(#urlbar-background, .urlbar-background) { border-color: #303030 !important; outline: none !important; }
 .urlbarView-row[selected] > .urlbarView-row-inner { background: #303030 !important; color: white !important; }
 .tabbrowser-tab:not([selected],[multiselected],:hover) .tab-label { color: #a1a1aa !important; }
-.tabbrowser-tab:hover .tab-background { background-color: #181818 !important; }
+.tabbrowser-tab:not([selected],[multiselected]):hover .tab-background { background-color: #181818 !important; }
 .tab-background:is([selected],[multiselected]) {
-  background: #181818 !important;
+  background: #0a0a0a !important;
   box-shadow: none !important;
   outline: none !important;
-  border-color: transparent !important;
+  border: 1px solid #303030 !important;
 }
 panel, menupopup, panelview {
   --panel-background: #0a0a0a !important;
