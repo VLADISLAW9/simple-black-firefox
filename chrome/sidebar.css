@@ -1,0 +1,90 @@
+
+/* Simple Black • sidebar layout. Set simple-black-firefox.classic to true for top controls. */
+@media (min-width: 760px) and (min-height: 480px) and (not -moz-pref("simple-black-firefox.classic")) {
+  :root:not([inDOMFullscreen], [customizing], [chromehidden], [sidebar-positionend]):has(sidebar-main[expanded]:not([sidebar-positionend])):has(#vertical-tabs #tabbrowser-tabs) {
+    --sbf-width: 264px;
+    --sbf-title: 28px;
+    --sbf-bookmarks: 0px;
+    &[sizemode="fullscreen"] { --sbf-title: 5px; }
+    &:has(#PersonalToolbar:not([collapsed]) #PlacesToolbarItems > .bookmark-item) {
+      --sbf-bookmarks: 38px;
+    }
+    &:has(#PersonalToolbar:not([collapsed]) #PlacesToolbarItems > .bookmark-item:nth-child(6)) {
+      --sbf-bookmarks: 72px;
+    }
+    &:has(#PersonalToolbar:not([collapsed]) #PlacesToolbarItems > .bookmark-item:nth-child(11)) {
+      --sbf-bookmarks: 106px;
+    }
+    #browser {
+      order: -1 !important;
+      isolation: isolate;
+      z-index: 0 !important;
+      background: black !important;
+    }
+    #navigator-toolbox {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      width: var(--sbf-width) !important;
+      min-width: 0 !important;
+      overflow: visible !important;
+      margin-top: 0 !important;
+    }
+    #sidebar-container, #sidebar-container > sidebar-main, #vertical-tabs {
+      width: var(--sbf-width) !important;
+      min-width: var(--sbf-width) !important;
+      max-width: var(--sbf-width) !important;
+    }
+    #sidebar-container {
+      margin-top: calc(var(--sbf-title) + 82px + var(--sbf-bookmarks)) !important;
+    }
+    #sidebar-launcher-splitter { display:none !important; }
+    #nav-bar {
+      padding: var(--sbf-title) 8px 46px !important;
+      overflow: visible !important;
+      -moz-window-dragging: drag;
+    }
+    #nav-bar .titlebar-buttonbox-container { position:absolute !important; top:4px; left:8px; }
+    #nav-bar toolbarbutton, #urlbar-container { -moz-window-dragging: no-drag; }
+    #nav-bar-customization-target { min-width: 0 !important; overflow: visible !important; }
+    #nav-bar toolbarspring, #nav-bar #vertical-spacer { display:none !important; }
+    #urlbar-container {
+      position: absolute !important;
+      top: calc(var(--sbf-title) + 36px);
+      left: 10px;
+      margin: 0 !important;
+      width: calc(100% - 20px) !important;
+      min-width: 0 !important;
+    }
+    #urlbar[popover-open] {
+      max-width: none !important;
+      min-width: min(680px, calc(100vw - 32px)) !important;
+      width: min(680px, calc(100vw - 32px)) !important;
+      left: 0 !important;
+      top: 0 !important;
+    }
+    #PersonalToolbar:not([collapsed]) {
+      height: var(--sbf-bookmarks) !important;
+      max-height: var(--sbf-bookmarks) !important;
+      min-height: 0 !important;
+      padding: 0 10px !important;
+      overflow: hidden;
+    }
+    #PlacesToolbarItems {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: 34px;
+      overflow: hidden auto !important;
+      scrollbar-width: thin;
+    }
+    #PlacesToolbarItems > .bookmark-item {
+      visibility: visible !important;
+      justify-content: center;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    #PlacesToolbarItems > .bookmark-item > .toolbarbutton-text,
+    #PlacesChevron, #PlacesToolbarItems > toolbarseparator { display: none !important; }
+    #PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon { margin: 0 !important; }
+  }
+}

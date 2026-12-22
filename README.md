@@ -51,6 +51,21 @@ Use Firefox’s built-in **Dark** theme for the closest match to the preview. Th
 
 Edit the files in your downloaded copy, quit Firefox, and rerun the installer. To switch between installation modes, uninstall first.
 
+### Optional sidebar layout · macOS
+
+Move navigation, the address bar and a scrollable five-column bookmark grid above the vertical tabs. The address bar expands over the page when suggestions open.
+
+1. Quit Firefox. Add the following line at the **very top** of the downloaded `chrome/userChrome.css` file and rerun the installer with your original options.
+
+   ```css
+   @import url("sidebar.css");
+   ```
+
+2. Open Firefox with vertical tabs expanded on the left. Set the Bookmarks Toolbar to **Always Show** to see the grid.
+3. To switch layouts without restarting, open `about:config` and search for `simple-black-firefox.classic`. If missing, add it as a Boolean. Set it to `true` for the classic top toolbar or `false` for the sidebar.
+
+Collapsing the sidebar or shrinking the window below 760 × 480 CSS pixels temporarily restores the top toolbar. This experimental layout uses Firefox’s native controls. Extra toolbar buttons may move into the overflow menu.
+
 ### Show the clock on new tabs
 
 The optional **Simple Black Clock** extension opens the clock whenever you press ⌘T or Ctrl+T. It requests no website permissions.

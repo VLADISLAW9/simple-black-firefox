@@ -96,7 +96,7 @@ def apply_changes(profile, target, prefs, remove, theme_only):
     if not remove:
         target.mkdir(parents=True, exist_ok=True)
         write(state, json.dumps(meta).encode())
-        for s in (*STYLES, 'Lucide-LICENSE.txt'):
+        for s in (*STYLES, 'sidebar.css', 'Lucide-LICENSE.txt'):
             write(target / s, (ROOT / 'chrome' / s).read_bytes())
         for s in CLOCK:
             write(target / s, (ROOT / 'extension' / s).read_bytes())
@@ -130,7 +130,7 @@ def build():
             z.write(ROOT / 'extension' / name, name)
     with zipfile.ZipFile(dist / (NAME+'.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
         for name in ['README.md','docs/preview.png','setup.py','install.sh','install.ps1','test_setup.py',
-                     *('chrome/'+s for s in (*STYLES,'Lucide-LICENSE.txt')),
+                     *('chrome/'+s for s in (*STYLES,'sidebar.css','Lucide-LICENSE.txt')),
                      *('extension/'+s for s in CLOCK)]:
             z.write(ROOT / name, NAME+'/'+name)
 
