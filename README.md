@@ -7,7 +7,7 @@ Vertical tabs, fine Lucide icons, and a quiet clock for your home page.
 
 [**Download ZIP**](https://github.com/VLADISLAW9/simple-black-firefox/archive/refs/heads/main.zip) · [Install](#install) · [Customize](#customize) · [Uninstall](#uninstall)
 
-<img src="docs/preview.png" width="100%" alt="Simple Black Firefox on macOS with a black toolbar, rounded vertical tabs and a large white clock above the date in Russian">
+<img src="docs/preview.png" width="100%" alt="Simple Black Firefox on macOS with a black toolbar, rounded vertical tabs and a large white clock above the date in English">
 
 </div>
 
@@ -18,7 +18,7 @@ Vertical tabs, fine Lucide icons, and a quiet clock for your home page.
 | **Pure black** | A `#000000` background with a subtle `#181818` highlight for the active tab. |
 | **Vertical tabs** | Rounded tabs keep site icons in full color. Close buttons appear on hover or keyboard focus. |
 | **Quiet controls** | Thin Lucide icons brighten on hover. A single border frames the address bar. |
-| **Local clock** | A 24-hour clock and a Russian date follow your device’s time zone. The page works offline. |
+| **Local clock** | The clock uses 24-hour time and your local time zone. The date follows your browser’s language preferences. The page works offline. |
 
 ## Install
 
