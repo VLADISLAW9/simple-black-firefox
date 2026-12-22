@@ -53,7 +53,7 @@ Edit the files in your downloaded copy, quit Firefox, and rerun the installer. T
 
 ### Optional sidebar layout · macOS
 
-Move navigation, the address bar and a scrollable five-column bookmark grid above the vertical tabs. The address bar expands over the page when suggestions open.
+Move navigation, the address bar and a scrollable four-column bookmark grid with labels above the vertical tabs. The address bar expands over the page when suggestions open.
 
 1. Quit Firefox. Add the following line at the **very top** of the downloaded `chrome/userChrome.css` file and rerun the installer with your original options.
 
