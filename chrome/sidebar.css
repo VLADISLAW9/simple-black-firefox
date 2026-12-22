@@ -102,6 +102,24 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    #PlacesToolbarItems > .bookmark-item:is(:hover, :active, [open]) {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    #PlacesToolbarItems > .bookmark-item:is(:hover, [open]) > .toolbarbutton-text {
+      color: #fafafa !important;
+    }
+    #bhTooltip {
+      appearance: none !important;
+      background: #0a0a0a !important;
+      color: #e4e4e7 !important;
+      border: 1px solid #242424 !important;
+      border-radius: 9px !important;
+      padding: 5px 9px !important;
+      max-width: 260px !important;
+      font-size: 11px !important;
+    }
+    #bhTooltip .places-tooltip-uri { color: #a1a1aa !important; }
     #PlacesChevron, #PlacesToolbarItems > toolbarseparator { display: none !important; }
     #PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon { margin: 0 !important; }
   }
