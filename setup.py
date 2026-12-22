@@ -129,7 +129,7 @@ def build():
         for name in CLOCK:
             z.write(ROOT / 'extension' / name, name)
     with zipfile.ZipFile(dist / (NAME+'.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
-        for name in ['README.md','setup.py','install.sh','install.ps1','test_setup.py',
+        for name in ['README.md','docs/preview.png','setup.py','install.sh','install.ps1','test_setup.py',
                      *('chrome/'+s for s in (*STYLES,'Lucide-LICENSE.txt')),
                      *('extension/'+s for s in CLOCK)]:
             z.write(ROOT / name, NAME+'/'+name)

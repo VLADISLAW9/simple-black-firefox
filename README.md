@@ -1,37 +1,99 @@
+<div align="center">
+
 # Simple Black Firefox
 
-Чёрная тема для настольного Firefox. Вертикальные вкладки, тонкие иконки Lucide, скруглённые панели и локальная домашняя страница с часами и датой на русском. Иконки сайтов сохраняют свои цвета.
+**A pure black theme for desktop Firefox.**  
+Vertical tabs, fine Lucide icons, and a quiet clock for your home page.
 
-## Установка
+[**Download ZIP**](https://github.com/VLADISLAW9/simple-black-firefox/archive/refs/heads/main.zip) · [Install](#install) · [Customize](#customize) · [Uninstall](#uninstall)
 
-Распакуйте архив. Нужен Python 3.9+ без дополнительных библиотек. Откройте Firefox хотя бы один раз. В about:profiles найдите корневую папку нужного профиля. Полностью закройте Firefox, на macOS нажмите ⌘Q. Запустите команду из папки проекта.
+<img src="docs/preview.png" width="100%" alt="Simple Black Firefox on macOS with a black toolbar, rounded vertical tabs and a large white clock above the date in Russian">
 
-| Действие | macOS / Linux | Windows PowerShell |
+</div>
+
+## The design
+
+| | |
+| --- | --- |
+| **Pure black** | A `#000000` background with a subtle `#181818` highlight for the active tab. |
+| **Vertical tabs** | Rounded tabs keep site icons in full color. Close buttons appear on hover or keyboard focus. |
+| **Quiet controls** | Thin Lucide icons brighten on hover. A single border frames the address bar. |
+| **Local clock** | A 24-hour clock and a Russian date follow your device’s time zone. The page works offline. |
+
+## Install
+
+Tested on **macOS** with desktop Firefox. Windows and Linux installers are included but untested. Requires **Python 3.9+** with no extra packages.
+
+1. [Download the project](https://github.com/VLADISLAW9/simple-black-firefox/archive/refs/heads/main.zip), extract it, and open a terminal in the extracted folder.
+2. Open Firefox at least once. Visit `about:profiles` and note the **Root Directory** of the profile you want to style.
+3. Quit Firefox completely (⌘Q on macOS). Run the command for your platform, then reopen Firefox.
+
+| Platform | Install or update | List profiles |
 | --- | --- | --- |
-| Профили | sh install.sh list | py setup.py list |
-| Установка или обновление | sh install.sh | py setup.py install |
-| Удаление | sh install.sh uninstall | py setup.py uninstall |
+| macOS · Linux | `sh install.sh` | `sh install.sh list` |
+| Windows · PowerShell | `py setup.py install` | `py setup.py list` |
 
-Если найдено несколько профилей, добавьте к команде `--profile "полный путь к папке"`. Этот же параметр подходит для нестандартного расположения, включая Snap и Flatpak. В Windows также есть обёртка install.ps1.
+If multiple profiles exist, append `--profile "path/to/profile"` to the install command. This also works for Snap, Flatpak, and custom profile locations.
 
-Для установки без изменения домашней страницы добавьте `--theme-only`. Для смены режима сначала удалите тему. Откройте Firefox. Лучше всего использовать встроенную тёмную тему. Панели и закладки остаются на своих местах.
+> [!IMPORTANT]
+> The default install opens the clock at startup instead of restoring your previous session. Add `--theme-only` to keep your current home page and startup settings. Both modes give Firefox’s built-in New Tab page a blank black background.
 
-## Что изменится
+## Customize
 
-Установщик подключает файлы через @import в chrome/userChrome.css и chrome/userContent.css. Он включает пользовательские стили, вертикальные вкладки и на macOS меню Firefox вместо системных контекстных меню. По умолчанию при старте открываются часы вместо восстановления сеанса. Встроенная новая вкладка остаётся чёрной даже в режиме --theme-only.
+Use Firefox’s built-in **Dark** theme for the closest match to the preview. The installer leaves your toolbar layout and bookmarks in place.
 
-Каждый запуск установки или удаления сохраняет локальную копию prefs.js, затронутых стилей и предыдущей версии темы в папке simple-black-firefox-backup-* внутри профиля. Не публикуйте эти резервные копии. Удаление восстанавливает исходные значения управляемых настроек. Правки внутри chrome/simple-black-firefox при обновлении заменяются. Свои стили храните в отдельном файле. Существующие правила и настройки user.js могут переопределять тему.
+| To change | Edit |
+| --- | --- |
+| Colors, spacing, icons and corner radii | [userChrome.css](chrome/userChrome.css) |
+| Built-in Firefox pages | [userContent.css](chrome/userContent.css) |
+| Clock typography and layout | [index.html](extension/index.html) |
+| Date language and time format | [clock.js](extension/clock.js) |
 
-## Часы на новой вкладке
+Edit the files in your downloaded copy, quit Firefox, and rerun the installer. To switch between installation modes, uninstall first.
 
-Для проверки откройте about:debugging#/runtime/this-firefox и временно загрузите extension/manifest.json. Откройте новую вкладку. После перезапуска временное расширение отключится. Для постоянной установки нужна подпись Mozilla. Расширение не запрашивает доступ к сайтам. Часы работают локально.
+### Show the clock on new tabs
 
-## Разработка
+The optional **Simple Black Clock** extension opens the clock whenever you press ⌘T or Ctrl+T. It requests no website permissions.
 
-- `python3 -m unittest` проверяет установку и удаление в тестовых папках.
-- `python3 setup.py build` создаёт архив проекта и отдельный неподписанный ZIP расширения в dist/.
-- Для настройки цветов и радиусов отредактируйте chrome/userChrome.css и повторите установку.
+1. Visit `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and select [extension/manifest.json](extension/manifest.json) from the extracted folder.
+3. Open a new tab.
 
-Проверено на macOS в отдельном профиле Firefox. Windows и Linux пока не проверялись. Обновления Firefox могут менять внутренние стили и имена элементов.
+The temporary extension unloads when Firefox restarts. A permanent install in standard Firefox requires Mozilla signing. The home page clock works independently.
 
-Иконки Lucide 1.95.0. Условия использования приложены в chrome/Lucide-LICENSE.txt.
+## Uninstall
+
+Quit Firefox and run the matching command from the project folder. Use the same `--profile` path if you supplied one during installation.
+
+| macOS · Linux | Windows · PowerShell |
+| --- | --- |
+| `sh install.sh uninstall` | `py setup.py uninstall` |
+
+<details>
+<summary><strong>Profile changes and backups</strong></summary>
+
+The installer imports the theme into your profile’s existing CSS files. It enables custom stylesheets and vertical tabs. On macOS, it also switches to Firefox-rendered context menus.
+
+Each install, update, and removal creates a local `simple-black-firefox-backup-*` directory in the profile. It contains a copy of `prefs.js`, affected stylesheets, and any previous theme installation. **Keep these backups private.**
+
+Uninstalling removes the theme imports and restores the original values of managed preferences. Updates replace files inside `chrome/simple-black-firefox/`. Existing custom CSS or `user.js` settings can override the theme. Firefox updates may change internal selectors.
+
+</details>
+
+<details>
+<summary><strong>Test and package</strong></summary>
+
+Run these commands from the project root. On Windows, replace `python3` with `py`.
+
+```sh
+python3 -m unittest
+python3 setup.py build
+```
+
+Tests use temporary profiles. The build writes the project archive and a separate unsigned clock extension ZIP to `dist/`.
+
+</details>
+
+---
+
+Icons by [Lucide](https://lucide.dev/) · [License notices](chrome/Lucide-LICENSE.txt) · [Report an issue](https://github.com/VLADISLAW9/simple-black-firefox/issues)
